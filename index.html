@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife Gym - Your Fitness Journey Starts Here</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="IMAGES/logo.png" alt="FitLife Gym Logo">
+                <span>FitLife Gym</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to FitLife Gym</h1>
+                <p>Transform Your Body, Transform Your Life</p>
+                <div class="cta-buttons">
+                    <a href="services.html" class="btn btn-primary">Explore Services</a>
+                    <a href="contact.html" class="btn btn-secondary">Join Today</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="slider">
+            <div class="slider-container">
+                <div class="slide active">
+                    <img src="IMAGES/gym.jpg" alt="State-of-the-art gym equipment">
+                    <div class="slide-caption">State-of-the-Art Equipment</div>
+                </div>
+                <div class="slide">
+                    <img src="IMAGES/people-exercising-gym.jpg" alt="Group fitness classes">
+                    <div class="slide-caption">Dynamic Group Classes</div>
+                </div>
+                <div class="slide">
+                    <img src="IMAGES/trainer.jpg" alt="Personal training sessions">
+                    <div class="slide-caption">Expert Personal Training</div>
+                </div>
+            </div>
+            <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+            <div class="slider-dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+        </section>
+
+       <!-- Enhanced Features Section for Homepage (index.html) -->
+<section class="intro">
+    <h2>Your Premier Fitness Destination</h2>
+    <p>At FitLife Gym, we believe fitness is more than just exercise—it's a lifestyle. Our modern facility combines cutting-edge equipment, expert trainers, and a supportive community to help you achieve your health and fitness goals. Whether you're a beginner or an experienced athlete, we provide the tools and motivation you need to succeed.</p>
+    
+    <div class="intro-features">
+        <!-- Feature Card 1: Expert Trainers -->
+        <div class="feature-card">
+            <div class="feature-image">
+                <img src="IMAGES/trainer.jpg" alt="Expert Personal Trainers">
+            </div>
+            <div class="feature-content">
+                <h3>Expert Trainers</h3>
+                <p>Certified professionals dedicated to your success. Our trainers bring years of experience and are committed to helping you reach your fitness goals with personalized guidance and motivation.</p>
+                <a href="services.html#personal-training" class="feature-link">Learn More →</a>
+            </div>
+        </div>
+
+        <!-- Feature Card 2: Modern Equipment -->
+        <div class="feature-card">
+            <div class="feature-image">
+                <img src="IMAGES/equipment.jpg" alt="Modern Gym Equipment">
+            </div>
+            <div class="feature-content">
+                <h3>Modern Equipment</h3>
+                <p>Latest fitness technology and machines to enhance your workout experience. From cardio machines to free weights, we have everything you need for a complete fitness routine.</p>
+                <a href="services.html#strength-conditioning" class="feature-link">Explore Equipment →</a>
+            </div>
+        </div>
+
+        <!-- Feature Card 3: Personalized Plans -->
+        <div class="feature-card">
+            <div class="feature-image">
+                <img src="IMAGES/plan.jpg" alt="Personalized Workout Plans">
+            </div>
+            <div class="feature-content">
+                <h3>Personalized Plans</h3>
+                <p>Custom programs tailored to your goals, fitness level, and schedule. Whether you want to lose weight, build muscle, or improve overall health, we create plans that work for you.</p>
+                <a href="contact.html" class="feature-link">Get Started →</a>
+            </div>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘 Facebook</a>
+                    <a href="#" class="social-icon">📷 Instagram</a>
+                    <a href="#" class="social-icon">🐦 Twitter</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>123 Fitness Street, Kampala</p>
+                <p>Phone: +256 700 123 456</p>
+                <p>Email: info@fitlifegym.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FitLife Gym. Website developed by Okot Walter</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            if (index >= slides.length) currentSlideIndex = 0;
+            if (index < 0) currentSlideIndex = slides.length - 1;
+            
+            slides[currentSlideIndex].classList.add('active');
+            dots[currentSlideIndex].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            showSlide(currentSlideIndex);
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index;
+            showSlide(currentSlideIndex);
+        }
+
+        // Auto-advance slider every 5 seconds
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+    </script>
+</body>
+</html>
